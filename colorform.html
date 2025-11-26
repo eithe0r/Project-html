@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color_form</title>
+    <link rel="stylesheet" href="colorform.css" />
+  </head>
+  <body>
+    <h1>Выберите ваш любимый цвет</h1>
+    <form id="colorForm">
+      <label><input type="radio" name="color" value="red" /> Красный</label>
+      <label><input type="radio" name="color" value="blue" /> Синий</label>
+      <label><input type="radio" name="color" value="green" /> Зелёный</label>
+      <button type="submit" id="submitter">Отправить</button>
+    </form>
+    <p id="result">Вы выбрали:</p>
+
+    <script>
+      document
+        .getElementById("colorForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const selectedColor = document.querySelector(
+            'input[name="color"]:checked'
+          );
+
+          if (selectedColor) {
+            document.getElementById(
+              "result"
+            ).textContent = `Вы выбрали ${selectedColor.value}`;
+          } else {
+          }
+        });
+    </script>
+  </body>
+</html>
